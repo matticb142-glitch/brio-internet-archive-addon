@@ -14,8 +14,8 @@ from fastapi import FastAPI, HTTPException, Query
 
 app = FastAPI(title="Brio Internet Archive Add-on", version="1.0.0")
 
-IA_SEARCH = "https://archive.org/advancedsearch.php"
-IA_METADATA = "https://archive.org/metadata/"
+IA_SEARCH = "https://www.archive.org/advancedsearch.php"
+IA_METADATA = "https://www.archive.org/metadata/"
 USER_AGENT = "Brio-Internet-Archive-Addon/1.0"
 
 SEARCH_FIELDS = [
