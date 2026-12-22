@@ -60,10 +60,6 @@ async def get_json(url: str, params: dict[str, Any] | None = None) -> dict:
             detail=f"Invalid Internet Archive response: {exc}"
         )
 
-        "encrypted": False,
-        "audioMode": "Stereo",
-    }
-
 @app.get("/health")
 async def health():
     return {"ok": True, "service": "Brio Internet Archive Add-on"}
