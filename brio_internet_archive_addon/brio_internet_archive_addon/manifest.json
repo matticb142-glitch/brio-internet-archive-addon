@@ -1,0 +1,18 @@
+{
+  "id": "internet-archive-lossless",
+  "name": "Internet Archive Lossless",
+  "version": "1.0.0",
+  "resources": ["search", "stream"],
+  "settings": [
+    {
+      "key": "quality",
+      "default": "LOSSLESS",
+      "options": [
+        {"value": "LOW"},
+        {"value": "HIGH"},
+        {"value": "LOSSLESS"}
+      ]
+    }
+  ],
+  "allowDownloads": 1
+}
