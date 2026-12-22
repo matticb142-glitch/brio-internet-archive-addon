@@ -312,7 +312,7 @@ async def connection_test():
 
     async with httpx.AsyncClient(timeout=15.0) as client:
         for name, url in [
-            ("internet_archive", "https://archive.org"),
+            ("internet_archive", "https://www.archive.org"),
             ("google", "https://www.google.com"),
         ]:
             try:
