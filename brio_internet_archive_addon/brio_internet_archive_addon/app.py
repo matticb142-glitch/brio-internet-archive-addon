@@ -42,8 +42,17 @@ async def get_json(url: str, params: dict[str, Any] | None = None) -> dict:
             response = await client.get(url, params=params)
             response.raise_for_status()
             return response.json()
-    except (httpx.HTTPError, ValueError) as exc:
-        raise HTTPException(status_code=502, detail=f"Internet Archive request failed: {exc}")
+    except httpx.HTTPError as exc:
+    print(
+        f"IA connection error: {type(exc).__name__}: {exc!r}",
+        flush=True
+    )
+    raise HTTPException(
+        status_code=502,
+        detail=f"Internet Archive connection error: {type(exc).__name__}: {exc!r}"
+    )
+except ValueError as exc:
+    raise HTTPException(status_code=502, detail=f"Invalid Internet Archive response: {exc}")
 
 def _files(metadata: dict) -> list[dict]:
     raw = metadata.get("files", [])
