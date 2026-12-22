@@ -305,3 +305,26 @@ async def health():
         "ok": True,
         "service": "Brio Internet Archive Add-on"
     }
+
+@app.get("/connection-test")
+async def connection_test():
+    results = {}
+
+    async with httpx.AsyncClient(timeout=15.0) as client:
+        for name, url in [
+            ("internet_archive", "https://archive.org"),
+            ("google", "https://www.google.com"),
+        ]:
+            try:
+                response = await client.get(url)
+                results[name] = {
+                    "connected": True,
+                    "status": response.status_code
+                }
+            except httpx.HTTPError as exc:
+                results[name] = {
+                    "connected": False,
+                    "error": f"{type(exc).__name__}: {exc}"
+                }
+
+    return results
